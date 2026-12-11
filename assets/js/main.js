@@ -31,7 +31,7 @@
         navToggle.focus();
       }
     });
-    window.matchMedia("(min-width: 960px)").addEventListener("change", function () {
+    window.matchMedia("(min-width: 1100px)").addEventListener("change", function () {
       setNav(false);
     });
   }
@@ -153,31 +153,47 @@
     start();
   }
 
-  // Gallery lightbox
+  // Lightbox (any button[data-lightbox] grouped by its value)
   var dialog = document.querySelector(".lightbox");
-  var tiles = Array.prototype.slice.call(document.querySelectorAll(".gallery-grid .tile"));
+  var triggers = Array.prototype.slice.call(document.querySelectorAll("button[data-lightbox]"));
 
-  if (dialog && tiles.length && typeof dialog.showModal === "function") {
+  if (dialog && triggers.length && typeof dialog.showModal === "function") {
     var lbImg = dialog.querySelector(".lb-figure img");
     var lbCap = dialog.querySelector(".lb-figure figcaption");
+    var items = [];
     var lbIndex = 0;
-    var lastTile = null;
+    var lastTrigger = null;
 
     var render = function (index) {
-      lbIndex = (index + tiles.length) % tiles.length;
-      var img = tiles[lbIndex].querySelector("img");
-      if (!img || !lbImg) return;
-      lbImg.src = img.currentSrc || img.src;
-      lbImg.alt = img.alt;
-      if (lbCap) lbCap.textContent = img.alt + " (" + (lbIndex + 1) + " / " + tiles.length + ")";
+      if (!items.length || !lbImg) return;
+      lbIndex = (index + items.length) % items.length;
+      var item = items[lbIndex];
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      if (lbCap) lbCap.textContent = item.alt + " (" + (lbIndex + 1) + " / " + items.length + ")";
     };
 
-    tiles.forEach(function (tile, i) {
-      tile.addEventListener("click", function () {
-        lastTile = tile;
-        render(i);
-        dialog.showModal();
+    var open = function (trigger) {
+      var group = trigger.getAttribute("data-lightbox");
+      var seen = {};
+      items = [];
+      triggers.forEach(function (t) {
+        var src = t.getAttribute("data-src");
+        if (t.getAttribute("data-lightbox") !== group || !src || seen[src]) return;
+        seen[src] = true;
+        items.push({ src: src, alt: t.getAttribute("data-alt") || "" });
       });
+      var start = 0;
+      items.forEach(function (it, i) {
+        if (it.src === trigger.getAttribute("data-src")) start = i;
+      });
+      lastTrigger = trigger;
+      render(start);
+      dialog.showModal();
+    };
+
+    triggers.forEach(function (t) {
+      t.addEventListener("click", function () { open(t); });
     });
 
     var closeBtn = dialog.querySelector(".lb-close");
@@ -197,7 +213,7 @@
     });
 
     dialog.addEventListener("close", function () {
-      if (lastTile) lastTile.focus();
+      if (lastTrigger) lastTrigger.focus();
     });
   }
 })();
