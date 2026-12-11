@@ -708,8 +708,8 @@ button {
   color: var(--muted);
 }
 
-.logo-card {
-  max-width: 440px;
+.poster-card {
+  max-width: 400px;
   margin: 0 auto;
   padding: var(--space-2);
   background: var(--bg);
@@ -718,12 +718,27 @@ button {
   box-shadow: var(--shadow);
 }
 
-.logo-card img {
+.poster-btn {
+  display: block;
   width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
   border-radius: 8px;
+  cursor: zoom-in;
 }
 
-.logo-card figcaption {
+.poster-btn img {
+  width: 100%;
+  transition: transform 0.5s ease;
+}
+
+.poster-btn:hover img {
+  transform: scale(1.03);
+}
+
+.poster-card figcaption {
   margin-top: var(--space-2);
   font-size: 0.88rem;
   text-align: center;
@@ -977,22 +992,6 @@ button {
 
 .program-past .program-thumb img {
   filter: grayscale(0.35);
-}
-
-.program-small {
-  align-items: center;
-}
-
-.program-small .program-thumb {
-  max-width: 120px;
-}
-
-.program-small h3 {
-  font-size: 1.1rem;
-}
-
-.program-small .btn-row {
-  margin-top: 0.75rem;
 }
 
 /* Activities */
@@ -1451,10 +1450,6 @@ button {
 
   .program-thumb {
     justify-self: start;
-  }
-
-  .program-small {
-    grid-template-columns: 120px 1fr;
   }
 
   .modules:not(.modules-numbered) {

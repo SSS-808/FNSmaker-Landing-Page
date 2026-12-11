@@ -14,6 +14,6 @@ Preview locally by opening `index.html` in a browser.
 Server: `fnsmaker@100.96.96.70` (Tailscale). nginx serves `/srv/fnsmaker/site` on `127.0.0.1:8088` as the `fnsweb` user; the existing Cloudflare Tunnel publishes it.
 
 1. Merge your change into `main` and push.
-2. From the project folder: `ssh fnsmaker@100.96.96.70 'bash -s' < deploy/deploy.sh`
+2. From PowerShell: `ssh fnsmaker@100.96.96.70 "bash /srv/fnsmaker/site/deploy/deploy.sh"`
 
-First-time server setup only: `deploy/setup.sh` (run with sudo on the server).
+First-time server setup and Cloudflare steps: see [deploy/DEPLOY.md](deploy/DEPLOY.md).

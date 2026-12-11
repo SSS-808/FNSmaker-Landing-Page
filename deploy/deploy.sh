@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pull the latest main onto the server; run from your PC: ssh fnsmaker@100.96.96.70 'bash -s' < deploy/deploy.sh
+# Pull the latest main onto the server; run from PowerShell: ssh fnsmaker@100.96.96.70 "bash /srv/fnsmaker/site/deploy/deploy.sh"
 set -euo pipefail
 
 SITE_DIR="/srv/fnsmaker/site"
