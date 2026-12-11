@@ -16,6 +16,7 @@
     if (!navToggle || !nav) return;
     navToggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
+    updateBar();
   }
 
   if (navToggle && nav) {
@@ -36,13 +37,24 @@
     });
   }
 
-  // Header shadow and back-to-top visibility
+  // Header shadow, back-to-top and mobile bar visibility
   var toTop = document.querySelector(".to-top");
+  var mobileBar = document.querySelector(".mobile-bar");
+  var lightboxEl = document.querySelector(".lightbox");
+
+  function updateBar() {
+    if (!mobileBar) return;
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var menuOpen = !!(nav && nav.classList.contains("is-open"));
+    var lbOpen = !!(lightboxEl && lightboxEl.open);
+    mobileBar.classList.toggle("is-hidden", menuOpen || lbOpen || y < 200);
+  }
 
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop;
     if (header) header.classList.toggle("is-scrolled", y > 8);
     if (toTop) toTop.classList.toggle("is-visible", y > 600);
+    updateBar();
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -190,6 +202,7 @@
       lastTrigger = trigger;
       render(start);
       dialog.showModal();
+      updateBar();
     };
 
     triggers.forEach(function (t) {
@@ -214,6 +227,7 @@
 
     dialog.addEventListener("close", function () {
       if (lastTrigger) lastTrigger.focus();
+      updateBar();
     });
   }
 })();
