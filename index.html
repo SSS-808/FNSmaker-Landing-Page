@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026121102">
-  <script src="assets/js/main.js?v=2026121102" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=2026121103">
+  <script src="assets/js/main.js?v=2026121103" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -263,9 +263,12 @@
               <img src="assets/img/poster-bootcamp-600.webp" width="600" height="800" alt="Data Science Bootcamp 2027 poster" loading="lazy" decoding="async">
             </button>
             <div class="program-body">
-              <span class="tag tag-accent" lang="en">Bootcamp</span>
-              <h3 lang="en">Data Science Bootcamp 2027</h3>
-              <p class="program-sub en" lang="en">From Data to Decisions: Solve Real Problems with ML</p>
+              <div class="program-head">
+                <span class="tag tag-accent" lang="en">Bootcamp</span>
+                <h3 lang="en">Data Science Bootcamp 2027</h3>
+                <p class="program-sub en" lang="en">From Data to Decisions: Solve Real Problems with ML</p>
+                <button class="program-more" type="button" aria-haspopup="dialog">ເບິ່ງລາຍລະອຽດ · <span lang="en">See details</span></button>
+              </div>
               <p>ໂຄງການຝຶກອົບຮົມ: ວິທະຍາສາດຂໍ້ມູນ &amp; Machine Learning</p>
               <p class="small">ຮ່ວມມືລະຫວ່າງ ພາກວິຊາວິທະຍາສາດຄອມພິວເຕີ &amp; ຊົມລົມ FNS Maker</p>
               <ul class="modules">
@@ -285,9 +288,12 @@
               <img src="assets/img/poster-podcast-600.webp" width="600" height="800" alt="Make a Talk Podcast poster" loading="lazy" decoding="async">
             </button>
             <div class="program-body">
-              <span class="tag tag-accent" lang="en">Podcast</span>
-              <h3 lang="en">Make a Talk Podcast</h3>
-              <p class="program-sub en" lang="en">“Easy to Understand about Tech”</p>
+              <div class="program-head">
+                <span class="tag tag-accent" lang="en">Podcast</span>
+                <h3 lang="en">Make a Talk Podcast</h3>
+                <p class="program-sub en" lang="en">“Easy to Understand about Tech”</p>
+                <button class="program-more" type="button" aria-haspopup="dialog">ເບິ່ງລາຍລະອຽດ · <span lang="en">See details</span></button>
+              </div>
               <p>ລາຍການສື່ດິຈິຕອນເພື່ອສົ່ງເສີມຄວາມຮູ້ ແລະ ຄວາມປອດໄພດ້ານວິທະຍາສາດ-ເຕັກໂນໂລຊີ</p>
               <ul class="chips" lang="en">
                 <li>Cyber &amp; Fintech</li>
@@ -581,6 +587,11 @@
     <a class="btn btn-accent" href="#join">ເຂົ້າຮ່ວມ · <span lang="en">Join</span></a>
     <a class="btn btn-brand" href="https://www.facebook.com/profile.php?id=61570383299207" target="_blank" rel="noopener noreferrer">Facebook</a>
   </nav>
+
+  <dialog class="program-sheet" aria-labelledby="sheet-title">
+    <button class="sheet-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="sheet-body"></div>
+  </dialog>
 
   <dialog class="lightbox" aria-label="Image viewer">
     <button class="lb-btn lb-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>

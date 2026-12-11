@@ -31,3 +31,9 @@
 - Phones: swipe rows (scroll-snap) for Activities + Past workshops, icon-left compact cards, 2×2 partners, 2-column footer links, ≥44px tap targets, 13px minimum text, sticky Join/Facebook bar (hidden at top, in menu, in lightbox), safe-area insets.
 - Past workshops moved from Programs to Activities; module lists collapse in `<details>`.
 - Lessons: flex on links drops the space around "·" — add `gap`; `display: contents` lets a thumbnail sit beside the title while the rest spans full width.
+
+## Cycle 3: Programs as poster cards on phones (2026-12-11)
+- Tried a swipe carousel first; cards were ~950px tall and narrow, so it was dropped before commit.
+- Phones (<640px): full-width 4:5 poster, navy caption strip (title, subtitle, "See details"), buttons below; tap opens a bottom-sheet `<dialog>` filled by cloning the card's details (no duplicate HTML). Closes via ✕, Esc, backdrop, browser back (history.pushState).
+- ≥640px untouched: `.program-head` wrapper uses `display: contents`; verified element-by-element against the committed version at 640/768/1100/1440.
+- Lessons: wrapping elements changes child-combinator matches (`.program-body > p` lost the subtitle → restored margin explicitly); a stretched `::after` on one button makes a whole card tappable while `z-index` keeps other buttons clickable; the pane can turn a tab into a `data:` snapshot where JS doesn't run — reload from localhost.

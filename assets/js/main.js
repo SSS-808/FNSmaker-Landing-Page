@@ -41,13 +41,15 @@
   var toTop = document.querySelector(".to-top");
   var mobileBar = document.querySelector(".mobile-bar");
   var lightboxEl = document.querySelector(".lightbox");
+  var sheetEl = document.querySelector(".program-sheet");
 
   function updateBar() {
     if (!mobileBar) return;
     var y = window.scrollY || document.documentElement.scrollTop;
     var menuOpen = !!(nav && nav.classList.contains("is-open"));
     var lbOpen = !!(lightboxEl && lightboxEl.open);
-    mobileBar.classList.toggle("is-hidden", menuOpen || lbOpen || y < 200);
+    var sheetOpen = !!(sheetEl && sheetEl.open);
+    mobileBar.classList.toggle("is-hidden", menuOpen || lbOpen || sheetOpen || y < 200);
   }
 
   function onScroll() {
@@ -228,6 +230,69 @@
     dialog.addEventListener("close", function () {
       if (lastTrigger) lastTrigger.focus();
       updateBar();
+    });
+  }
+
+  // Program details sheet (phones): clones a card's details into one dialog
+  var moreBtns = Array.prototype.slice.call(document.querySelectorAll(".program-more"));
+
+  if (sheetEl && moreBtns.length && typeof sheetEl.showModal === "function") {
+    var sheetBody = sheetEl.querySelector(".sheet-body");
+    var sheetClose = sheetEl.querySelector(".sheet-close");
+    var sheetTrigger = null;
+
+    var closeSheet = function () {
+      if (!sheetEl.open) return;
+      if (history.state && history.state.sheet) history.back();
+      else sheetEl.close();
+    };
+
+    moreBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var body = btn.closest(".program-body");
+        if (!body || !sheetBody) return;
+        sheetBody.textContent = "";
+        Array.prototype.forEach.call(body.children, function (el) {
+          if (el.classList.contains("program-head")) {
+            Array.prototype.forEach.call(el.children, function (c) {
+              if (c !== btn) sheetBody.appendChild(c.cloneNode(true));
+            });
+          } else if (!el.classList.contains("btn-row")) {
+            sheetBody.appendChild(el.cloneNode(true));
+          }
+        });
+        var title = sheetBody.querySelector("h3");
+        if (title) title.id = "sheet-title";
+        sheetTrigger = btn;
+        sheetEl.showModal();
+        sheetEl.scrollTop = 0;
+        history.pushState({ sheet: true }, "");
+        updateBar();
+      });
+    });
+
+    if (sheetClose) sheetClose.addEventListener("click", closeSheet);
+
+    sheetEl.addEventListener("click", function (e) {
+      if (e.target === sheetEl) closeSheet();
+    });
+
+    sheetEl.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      closeSheet();
+    });
+
+    window.addEventListener("popstate", function () {
+      if (sheetEl.open) sheetEl.close();
+    });
+
+    sheetEl.addEventListener("close", function () {
+      if (sheetTrigger) sheetTrigger.focus();
+      updateBar();
+    });
+
+    window.matchMedia("(min-width: 640px)").addEventListener("change", function (e) {
+      if (e.matches) closeSheet();
     });
   }
 })();
