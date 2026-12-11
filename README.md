@@ -6,6 +6,7 @@ Static site (plain HTML/CSS/JS, no build step) for the FNS Maker club, served at
 - Text and sections: `index.html`
 - Colours, fonts, spacing: the variables at the top of `assets/css/style.css`
 - Slider, menu, gallery behaviour: `assets/js/main.js`
+- After changing CSS or JS, bump the `?v=` number on their links in `index.html` (e.g. `2026121102` → `2026121103`) so Cloudflare and browsers fetch the new file instead of a cached copy.
 - Images: `assets/img/` (WebP, keep them under ~200 KB)
 
 Preview locally by opening `index.html` in a browser.
